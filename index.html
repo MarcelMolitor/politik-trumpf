@@ -369,7 +369,11 @@
             isHost = true;
             document.getElementById('online-status').innerText = `Raum erstellt! Code: ${code} - Warte auf Mitspieler...`;
 
-            const shuffled = [...CARDS_DATABASE].sort(() => Math.random() - 0.5);
+            const shuffled = [...CARDS_DATABASE];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
             const p1Deck = shuffled.slice(0, 8);
             const p2Deck = shuffled.slice(8, 16);
 
@@ -632,7 +636,11 @@
             document.getElementById('joker-count').innerText = jokersAvailable;
 
             // Shuffle and split deck evenly
-            const shuffled = [...CARDS_DATABASE].sort(() => Math.random() - 0.5);
+            const shuffled = [...CARDS_DATABASE];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
             playerDeck = shuffled.slice(0, 8);
             cpuDeck = shuffled.slice(8, 16);
 
